@@ -225,4 +225,8 @@ class AuthenticationRepository extends GetxController {
     }
   }
 
+
+  bool get isLoggedIn => _auth.currentUser != null;
+
+
 }

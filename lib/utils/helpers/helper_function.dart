@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:munch_yum/common/widgets/bottomsheets/sign_in_require_sheet.dart';
+import 'package:munch_yum/data/repositories/authentication_repository.dart';
 import 'dart:math';
 
 import '../enums/enums.dart';
@@ -155,5 +157,14 @@ class MHelperFunctions {
   }
 
 
+  // require login guard function
+  static void requireLogin(VoidCallback action, String title, String subTitle) {
+    if (AuthenticationRepository.instance.isLoggedIn) {
+      action();
+    } else {
+      // open sign in sheet
+      Get.bottomSheet(SignInRequireSheet(title: title, subtitle:  subTitle,), backgroundColor: Colors.white);
+    }
+  }
 
 }

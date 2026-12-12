@@ -18,6 +18,7 @@ import 'package:munch_yum/features/shop/controllers/home_controller.dart';
 import 'package:munch_yum/features/shop/screens/checkout/payment_successful.dart';
 import 'package:munch_yum/features/shop/screens/orders/orders_screen.dart';
 import 'package:munch_yum/utils/constants/colors.dart';
+import 'package:munch_yum/utils/helpers/helper_function.dart';
 import 'package:munch_yum/utils/snackbar/snack_bar.dart';
 
 
@@ -72,7 +73,8 @@ class Settings extends StatelessWidget {
                 MSettingsSections(
                   icon: Iconsax.location5,
                   title: 'Address',
-                  onTap: () => Get.to(() => Address()),
+                  onTap: () {}
+                  // => MHelperFunctions.requireLogin(()=> Get.to(() => Address()) ),
                 ),
                 const SizedBox(height: MSizes.lg),
                 MSettingsSections(
