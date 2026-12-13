@@ -52,6 +52,7 @@ class SignInRequireSheet extends StatelessWidget {
                   Text(
                     title,
                     style: Theme.of(context).textTheme.headlineSmall,
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: MSizes.spaceBtwItems),
                   Text(

@@ -17,6 +17,7 @@ import 'package:munch_yum/features/shop/screens/checkout/widgets/special_note_fi
 import 'package:munch_yum/features/shop/screens/checkout/widgets/summary_row.dart';
 import 'package:munch_yum/utils/constants/colors.dart';
 import 'package:munch_yum/utils/constants/sizes.dart';
+import 'package:munch_yum/utils/helpers/helper_function.dart';
 import 'package:munch_yum/utils/snackbar/snack_bar.dart';
 import 'package:munch_yum/utils/validators/validation.dart';
 
@@ -340,18 +341,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               onPressed: controller.isLoading.value
                   ? null
                   : () async {
-                if (!canCheckout) {
-                  MSnackBar.warningToast(message: 'Please select order mode');
-                  return;
-                }
-                if (controller.orderMode.value == 'Pick up') {
-                 final order = await controller.placeOrder(HomeController.instance.user.value.selectedOutlet);
-                  if (order != null) {
-                    Get.to(() =>  PaymentMethodScreen(order: order,));
+                MHelperFunctions.requireLogin( () async {
+                  if (!canCheckout) {
+                    MSnackBar.warningToast(message: 'Please select order mode');
+                    return;
                   }
-                } else {
-                  Get.to(() => const Address(isCheckout: true));
-                }
+                  if (controller.orderMode.value == 'Pick up') {
+                    final order = await controller.placeOrder(HomeController.instance.user.value.selectedOutlet);
+                    if (order != null) {
+                      Get.to(() =>  PaymentMethodScreen(order: order,));
+                    }
+                  } else {
+                    Get.to(() => const Address(isCheckout: true));
+                }},
+                    'Sign in to proceed with checkout',
+                    'Sign in to your account or sign up for a new account to checkout your cart'
+                );
               },
               child: controller.isLoading.value
                   ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))

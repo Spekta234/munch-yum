@@ -58,7 +58,9 @@ class UserRepository extends GetxController {
   /// Fetch user data from fire store
   Future<UserModel> fetchUserRecord() async {
     try{
-      final documentSnapshot = await _db.collection("Users").doc(AuthenticationRepository.instance.authUser?.uid).get();
+      final uid = AuthenticationRepository.instance.authUser?.uid;
+      if (uid == null) return UserModel.empty();
+      final documentSnapshot = await _db.collection("Users").doc(uid).get();
       if (documentSnapshot.exists) {
         return UserModel.fromSnapshot(documentSnapshot);
       } else {

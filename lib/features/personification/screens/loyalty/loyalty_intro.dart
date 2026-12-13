@@ -36,7 +36,14 @@ class LoyaltyIntro extends StatelessWidget {
               const SizedBox(height: MSizes.spaceBtwSections,),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(onPressed: () => Get.to(() => LoyaltyRegistrationScreen()), child: Text('Get Started')),
+                child: ElevatedButton(
+                  onPressed: () =>  MHelperFunctions.requireLogin(
+                        () => Get.to(() => LoyaltyRegistrationScreen()),
+                    'Sign in to access the loyalty program',
+                    'Sign in to your account or sign up for a new account to get started with the loyalty program',
+                  ),
+                  child: Text('Get Started'),
+                ),
               ),
             ],
           ),

@@ -67,29 +67,45 @@ class Settings extends StatelessWidget {
                 MSettingsSections(
                   icon: Iconsax.profile_2user5,
                   title: 'Profile',
-                  onTap: () => Get.to(() => ProfileScreen()),
+                  onTap: ()=> MHelperFunctions.requireLogin(
+                        () => Get.to(() => ProfileScreen()),
+                    'Sign in to view and edit your profile information',
+                    'Sign in to your account or sign up for a new account to view and edit your profile information',
+                  ),
                 ),
                 const SizedBox(height: MSizes.lg),
                 MSettingsSections(
                   icon: Iconsax.location5,
                   title: 'Address',
-                  onTap: () {}
-                  // => MHelperFunctions.requireLogin(()=> Get.to(() => Address()) ),
+                  onTap: ()  => MHelperFunctions.requireLogin(
+                        () => Get.to(() => const Address()),
+                    'Sign in to manage addresses',
+                    'You need an account to save and edit your delivery addresses.',
+                  )
                 ),
                 const SizedBox(height: MSizes.lg),
                 MSettingsSections(
                   icon: Iconsax.shopping_cart5,
                   title: 'My orders',
-                  onTap: () => Get.to(() => OrdersScreen()),
+                  onTap: () => MHelperFunctions.requireLogin(
+                        () => Get.to(() => OrdersScreen()),
+                    'Sign in to view your order',
+                    'Sign in to your account or sign up for a new account to view your orders',
+                  )
                 ),
                 const SizedBox(height: MSizes.lg),
                 MSettingsSections(
                   icon: Iconsax.discount_shape5,
                   title: 'Loyalty',
-                  onTap: () {
-                    Get.offAll(() => const NavigationMenu());
-                    NavigationController.instance.goToLoyalty();
-                  },
+                  onTap: ()  =>  MHelperFunctions.requireLogin(
+                        () => Get.to(() {
+                          Get.offAll(() => const NavigationMenu());
+                          NavigationController.instance.goToLoyalty();
+                        }
+                        ),
+                    'Sign in to access the loyalty program',
+                    'Sign in to your account or sign up for a new account to get started with the loyalty program',
+                  ),
                 ),
                 const SizedBox(height: MSizes.spaceBtwSections),
                 Text(
