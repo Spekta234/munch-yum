@@ -13,6 +13,7 @@ import 'package:munch_yum/utils/constants/image_strings.dart';
 
 import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
+import '../../../../utils/helpers/helper_function.dart';
 import '../../../authentication/screens/login/widgets/logo_avatar.dart';
 import '../../controllers/cart_controller.dart';
 import '../../models/cart_item_model.dart';
@@ -39,7 +40,11 @@ class CartScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               TextButton(
-                onPressed: () => Get.to(() => OrdersScreen()),
+                onPressed: ()  =>  MHelperFunctions.requireLogin(
+                      () => Get.to(() => OrdersScreen()),
+                  'Sign in view your order history',
+                  'Sign in to your account or sign up for a new account to view your order history',
+                ),
                   child: Text(
                   'Order history', style: Theme.of(context).textTheme.labelSmall!.apply(
                 color: MColors.primary,

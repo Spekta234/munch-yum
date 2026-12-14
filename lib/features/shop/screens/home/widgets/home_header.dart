@@ -6,6 +6,7 @@ import 'package:munch_yum/features/shop/controllers/home_controller.dart';
 
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/image_strings.dart';
+import '../../../../../utils/helpers/helper_function.dart';
 
 
 class MHomeHeader extends StatelessWidget {
@@ -28,16 +29,22 @@ class MHomeHeader extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           GestureDetector(
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                isScrollControlled: true,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                ),
-                builder: (context) => const AvatarBottomSheet(),
-              );
-            },
+            onTap: ()  =>  MHelperFunctions.requireLogin(
+        () {
+          {
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              builder: (context) => const AvatarBottomSheet(),
+            );
+          }
+        },
+    'Sign in select avatar',
+    'Sign in to your account or sign up for a new account to select your preferred avatar',
+    ),
             child: Obx(
               () {
                 final avatar = HomeController.instance.user.value.avatar;

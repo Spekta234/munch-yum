@@ -91,7 +91,7 @@ class OffersScreen extends StatelessWidget {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: offersController.featuredItems.length,
-                      separatorBuilder: (_, index) =>const SizedBox(height: MSizes.spaceBtwItems),
+                      separatorBuilder: (_, index) => const SizedBox(height: MSizes.spaceBtwItems),
                       itemBuilder: (_, index) {
                         final item = offersController.featuredItems[index];
                         return MenuCardOffers(

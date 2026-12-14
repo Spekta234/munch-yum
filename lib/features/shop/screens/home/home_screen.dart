@@ -16,6 +16,7 @@ import 'package:munch_yum/utils/constants/image_strings.dart';
 import 'package:munch_yum/utils/constants/sizes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+import '../../../../utils/helpers/helper_function.dart';
 import '../../../../utils/shimmers/menu_item_shimmer.dart';
 import '../../../personification/screens/support/support.dart';
 import '../../controllers/category_controller.dart';
@@ -41,7 +42,11 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   /// Order menu
                   GestureDetector(
-                    onTap: () => Get.to(() => LocationScreen(showBackButton: true)),
+                    onTap: ()  =>  MHelperFunctions.requireLogin(
+                          () => Get.to(() => LocationScreen(showBackButton: true)),
+                      'Sign in manage your outlet location',
+                      'Sign in to your account or sign up for a new account to view, change or set up your outlet location',
+                    ),
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
