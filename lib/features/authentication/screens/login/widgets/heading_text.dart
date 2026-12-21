@@ -22,8 +22,8 @@ class MHeadingText extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text.rich(
             TextSpan(
@@ -38,14 +38,17 @@ class MHeadingText extends StatelessWidget {
             ),
           ),
           if (showGuestButton)
-          TextButton(
-            onPressed: () => Get.to(NavigationMenu()),
-            child: Text(
-              'View as guest',
-              style: Theme.of(context).textTheme.labelSmall!.apply(
-                color: MColors.primary,
-                decoration: TextDecoration.underline,
-                decorationColor: MColors.primary,
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: onTap,
+              child: Text(
+                'View as guest',
+                style: Theme.of(context).textTheme.labelSmall!.apply(
+                  color: MColors.primary,
+                  decoration: TextDecoration.underline,
+                  decorationColor: MColors.primary,
+                ),
               ),
             ),
           ),

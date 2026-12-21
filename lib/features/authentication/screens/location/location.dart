@@ -65,6 +65,7 @@ class LocationScreen extends StatelessWidget {
                   Text('State'),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<String>(
+                    isExpanded: true,
                     key: UniqueKey(),
                     value: null,
                     icon: Icon(Icons.keyboard_arrow_down_outlined, color: Colors.grey,),
@@ -102,6 +103,7 @@ class LocationScreen extends StatelessWidget {
                   const SizedBox(height: 6),
                   Obx(
                     () => DropdownButtonFormField<CityModel?>(
+                      isExpanded: true,
                       key: ValueKey(controller.allCities.length),
                       value: controller.selectedCity.value,
                       icon: Icon(Icons.keyboard_arrow_down_outlined, color: Colors.grey,),

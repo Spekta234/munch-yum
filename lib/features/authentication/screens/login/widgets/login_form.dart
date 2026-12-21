@@ -23,7 +23,7 @@ class LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context){
-    final controller = Get.put(LoginController());
+    final controller = LoginController.instance;
     final screenHeight = MediaQuery.of(context).size.height;
     return Form(
       key: controller.loginFormKey,
@@ -95,8 +95,9 @@ class LoginForm extends StatelessWidget {
 
 
           /// Remember me and forgot password
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               /// Remember me
               Row(
@@ -150,20 +151,7 @@ class LoginForm extends StatelessWidget {
           ),
 
 
-          /// Continue bottom
-          SizedBox(height: screenHeight * 0.07),
-          Obx(
-            () => SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(disabledBackgroundColor: MColors.primary),
-                onPressed: controller.isLoading.value ? null : () => controller.emailAndPasswordSignIn(),
-                child: controller.isLoading.value
-                    ? const CircularProgressIndicator(color: Colors.white, strokeWidth: 2,)
-                    : Text('Sign in'),
-              ),
-            ),
-          ),
+
           const SizedBox(height: 10),
 
         ],

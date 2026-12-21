@@ -44,7 +44,7 @@ class LocationLoadingScreen extends StatelessWidget {
 
             /// Bottom text
             Obx(() => LocationController.instance.isLoading.value
-                ? Text('...')
+                ? Center(child: Text('...', textAlign: TextAlign.center,))
                 : const SizedBox()
             ),
 

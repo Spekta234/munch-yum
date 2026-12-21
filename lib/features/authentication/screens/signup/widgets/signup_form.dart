@@ -19,7 +19,7 @@ class SignupForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(SignupController());
+    final controller = SignupController.instance;
     final screenHeight = MediaQuery.of(context).size.height;
     return Form(
       key: controller.signupFormKey,
@@ -164,46 +164,12 @@ class SignupForm extends StatelessWidget {
           ),
           SizedBox(height: screenHeight * 0.05),
 
-          /// Sign up button
-          Obx(
-            () =>  SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => controller.isLoading.value? null : controller.signup(),
-                child: controller.isLoading.value
-                    ? SizedBox(
-                     height: 20,
-                     width: 20,
-                      child: const CircularProgressIndicator(
-                      color: Colors.white, strokeWidth: 2),
-                    )
-                    : Text('Sign up'),
-              ),
-            ),
-          ),
+
+
           const SizedBox(height: 10),
 
           /// Terms and conditions
-          Center(
-            child: RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                text: 'By continuing, you agree to our ',
-                style: Theme.of(context).textTheme.labelSmall!.apply(color: Colors.grey),
-                children: [
-                  TextSpan(
-                    text: 'Terms & Conditions',
-                    style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    recognizer: TapGestureRecognizer()..onTap = () {},
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
+
         ],
       ),
     );
