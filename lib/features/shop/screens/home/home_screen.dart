@@ -145,13 +145,15 @@ class HomeScreen extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('How may we', style: Theme.of(context).textTheme.headlineSmall,),
-                            const SizedBox(height: 3,),
-                            Text('Delight you today?', style: Theme.of(context).textTheme.headlineSmall,),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('How may we', style: Theme.of(context).textTheme.headlineSmall,),
+                              const SizedBox(height: 3,),
+                              Text('Delight you today?', style: Theme.of(context).textTheme.headlineSmall,),
+                            ],
+                          ),
                         ),
 
                         GestureDetector(

@@ -17,6 +17,7 @@ class MGridLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.5);
     return GridView.builder(
       itemCount: itemCount,
       shrinkWrap: true,
@@ -26,7 +27,7 @@ class MGridLayout extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: MSizes.gridViewSpacing,
         crossAxisSpacing: MSizes.gridViewSpacing,
-        mainAxisExtent: mainAxisExtent,
+        mainAxisExtent: mainAxisExtent == null ? null : mainAxisExtent! * scale,
         // childAspectRatio: 0.62
       ),
       itemBuilder: itemBuilder,

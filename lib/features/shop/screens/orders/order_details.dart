@@ -108,13 +108,6 @@ class OrderDetails extends StatelessWidget {
                               title: 'x${item.quantity} ${item.title}',
                               price: '₦${item.lineTotal.toStringAsFixed(0)}',
                           )),
-                          // MItemDetailsRow(title: 'x2 Catfish Peppersoup', price: '₦6000',),
-                          // MItemDetailsRow(title: 'x1 Phyllo Sandwich', price: '₦1,100',),
-                          // MItemDetailsRow(title: 'x1 Meat Pie', price: '₦1,200',),
-                          // MItemDetailsRow(title: 'x2 Turkey', price: '₦7,350',),
-                          // MItemDetailsRow(title: 'x1 Sprite', price: '₦600',),
-                          // MItemDetailsRow(title: 'x1 Ofada Rice (wrapped)', price: '₦2,500',),
-
 
 
                           MItemDetailsRow(title: 'Packaging', price: '₦${order.packagingFee.toStringAsFixed(0)}',),

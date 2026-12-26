@@ -23,37 +23,25 @@ class MCartItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = CartController.instance;
     return Container(
-      height: 90,
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Row(
+      child: Stack(
         children: [
-          /// image
-           SizedBox(
-              height: 90,
-              width: 120,
-              child: MRoundedImage(
-                isNetworkImage: true,
-                imageUrl:cartItem.image ?? '',
-                margin: EdgeInsets.only(right: 2),
-                fit: BoxFit.cover,
-                applyImageRadius: false,
-              ),
-            ),
-
           /// Content
-          Expanded(
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 90),
             child: Padding(
               padding: EdgeInsets.only(
                 right: MSizes.sm,
-                left: MSizes.sm,
+                left: 120 + MSizes.sm,
                 top: MSizes.xs,
                 bottom: MSizes.xs,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   // Title and Delete
                   Row(
@@ -87,7 +75,7 @@ class MCartItemCard extends StatelessWidget {
                                       Navigator.pop(context);
                                       MSnackBar.customToast(message: 'Removed from cart');
                                     },
-                                     removeText: 'Remove from cart',
+                                    removeText: 'Remove from cart',
                                     child: MMenuTitleText(title: cartItem.title, smallSize: true,),),
                             );
                           },
@@ -98,60 +86,86 @@ class MCartItemCard extends StatelessWidget {
                       ),
                     ],
                   ),
-
+            
                   //Category
                   Align(
                     alignment: Alignment.centerLeft,
                     child: MCtgyTitleTextWithIcon(title: cartItem.category ?? ''),
                   ),
-
-                  SizedBox(height: 20,),
+            
+                  const SizedBox(height: MSizes.sm,),
                   // price and quantity
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Obx(() {
-                        final price = cartItem.hasDiscount ? cartItem.discountPrice : cartItem.price;
-                        final quantity = controller.getQuantity(cartItem.itemId);
-
-                        return  MMenuPriceText(price: (price * quantity).toStringAsFixed(2));
-                      }),
-                      Obx(() {
-                        final quantity = controller.getQuantity(cartItem.itemId);
-                        return Row(
-                          children: [
-                            GestureDetector(
-                              onTap: () => controller.decreaseQuantity(cartItem.itemId),
-                              child: CircleAvatar(
-                                radius: 9,
-                                backgroundColor: Colors.grey.shade200,
-                                child: Icon(Icons.remove, color: Colors.black, size: 15),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      runSpacing: 4,
+                      children: [
+                        Obx(() {
+                          final price = cartItem.hasDiscount ? cartItem.discountPrice : cartItem.price;
+                          final quantity = controller.getQuantity(cartItem.itemId);
+            
+                          return  MMenuPriceText(price: (price * quantity).toStringAsFixed(2));
+                        }),
+                        Obx(() {
+                          final quantity = controller.getQuantity(cartItem.itemId);
+                          return Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              GestureDetector(
+                                onTap: () => controller.decreaseQuantity(cartItem.itemId),
+                                child: CircleAvatar(
+                                  radius: 9,
+                                  backgroundColor: Colors.grey.shade200,
+                                  child: Icon(Icons.remove, color: Colors.black, size: 15),
+                                ),
                               ),
-                            ),
-                            SizedBox(width: 10),
-                            Text(
+                              SizedBox(width: 10),
+                              Text(
                                 '$quantity',
                                 style: Theme.of(context).textTheme.labelSmall!.apply(color: Colors.black),
                               ),
-                           
-                            SizedBox(width: 10),
-                            GestureDetector(
-                              onTap: () => controller.increaseQuantity(cartItem.itemId),
-                              child: CircleAvatar(
-                                radius: 9,
-                                backgroundColor: MColors.primary,
-                                child: Icon(Icons.add, color: Colors.white, size: 15),
+            
+                              SizedBox(width: 10),
+                              GestureDetector(
+                                onTap: () => controller.increaseQuantity(cartItem.itemId),
+                                child: CircleAvatar(
+                                  radius: 9,
+                                  backgroundColor: MColors.primary,
+                                  child: Icon(Icons.add, color: Colors.white, size: 15),
+                                ),
                               ),
-                            ),
-                          ],
-                        );
-                      },)
-                    ],
+                            ],
+                          );
+                        },)
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
           ),
+          
+          
+          
+          
+          /// image
+           Positioned(
+             left: 0, top: 0, bottom: 0, width: 120,
+             child: ClipRRect(
+               borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+               child: MRoundedImage(
+                 isNetworkImage: true,
+                 imageUrl:cartItem.image ?? '',
+                 margin: EdgeInsets.zero,
+                 fit: BoxFit.cover,
+                 applyImageRadius: false,
+               ),
+             ),
+           ),
+
+          
         ],
       ),
     );

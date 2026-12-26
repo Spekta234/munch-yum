@@ -47,28 +47,6 @@ class EnterAddressTextformField extends StatelessWidget {
                 )
             ),
           ),
-          SizedBox(height: screenHeight * 0.27),
-          Obx(
-            () => SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(disabledBackgroundColor: MColors.primary),
-                onPressed:controller.isLoading.value
-                    ? null
-                    : () {
-                  if (controller.addressFormKey.currentState!.validate()) {
-                    controller.addNewAddress(controller.deliveryLocation.text.trim());
-                  }
-                },
-                child: controller.isLoading.value
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),)
-                    : Text('Set address'),
-              ),
-            ),
-          ),
         ],
       ),
     );

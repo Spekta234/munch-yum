@@ -19,16 +19,22 @@ class MSummaryRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontWeight: FontWeight.w600,
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          Text(
-            amount,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              color: MColors.darkerGrey,
+          FittedBox(
+            child: Text(
+              amount,
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                color: MColors.darkerGrey,
+              ),
             ),
           ),
         ],

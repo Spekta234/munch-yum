@@ -42,52 +42,40 @@ class MOrderItemCard extends StatelessWidget {
     return GestureDetector(
       onTap: () => Get.to(() => OrderDetails(order: order,)),
       child: Container(
-        height: 140,
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Row(
+        child: Stack(
           children: [
-            /// image
-            SizedBox(
-              height: 140,
-              width: 130,
-              child: MRoundedImage(
-                isNetworkImage: true,
-                imageUrl: order.items.first.image!,
-                margin: EdgeInsets.only(right: 2),
-                fit: BoxFit.cover,
-                applyImageRadius: false,
-              ),
-            ),
 
             /// content
-            Expanded(
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 140),
               child: Padding(padding: EdgeInsets.only(
                 right: MSizes.sm,
-                left: MSizes.sm,
+                left: 130 + MSizes.sm,
                 top: MSizes.xs,
                 bottom: MSizes.xs,
               ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(child: MMenuTitleText(title: order.items.first.title , smallSize: true,)),
-                      MOrderStatusBadge(status: statusLabel,)
-                    ],
-                  ),
+                  MMenuTitleText(title: order.items.first.title , smallSize: true,),
                   const SizedBox(height: MSizes.xs),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      MMenuPriceText(price: order.total.toStringAsFixed(0)),
-                      Text('${order.items.length} items', style: Theme.of(context).textTheme.labelSmall,)
-                    ],
+                  MOrderStatusBadge(status: statusLabel,),
+                  const SizedBox(height: MSizes.xs),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      runSpacing: 4,
+                      children: [
+                        MMenuPriceText(price: order.total.toStringAsFixed(0)),
+                        Text('${order.items.length} items', style: Theme.of(context).textTheme.labelSmall,)
+                      ],
+                    ),
                   ),
                   SizedBox(height: MSizes.spaceBtwItems,),
                   MAddressDateRow(address: order.deliveryAddress, date: order.formattedDate,),
@@ -96,30 +84,31 @@ class MOrderItemCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: SizedBox(
-                          height: 35,
                           child: OutlinedButton.icon(
                             onPressed: () => Get.to(() => SupportScreen(showBackButton: true)),
                             icon: Icon(Iconsax.messages, size: 16),
-                            label: Text('Get Help'),
+                            label: FittedBox(child: Text('Get Help')),
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.zero,
                               side: BorderSide(color: Colors.grey.shade300),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),
+                              minimumSize: const Size(0, 35)
                             ),
+
                           ),
                         ),
                       ),
                       SizedBox(width: 8),
                       Expanded(
                         child: SizedBox(
-                          height: 35,
                           child: ElevatedButton.icon(
                             onPressed: () => CartController.instance.reorder(order.items),
                             icon: Icon(Iconsax.shopping_cart, size: 16),
-                            label: Text('Reorder'),
+                            label: FittedBox(child: Text('Reorder')),
                             style: ElevatedButton.styleFrom(
+                              minimumSize: const Size(0, 35),
                               padding: EdgeInsets.zero,
                               side: BorderSide.none,
                               shape: RoundedRectangleBorder(
@@ -134,7 +123,22 @@ class MOrderItemCard extends StatelessWidget {
                 ],
               )
               ),
-            )
+            ),
+
+            /// image
+            Positioned(
+              left: 0, top: 0, bottom: 0, width: 130,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+                child: MRoundedImage(
+                  isNetworkImage: true,
+                  imageUrl: order.items.first.image ?? '',
+                  margin: EdgeInsets.only(right: 2),
+                  fit: BoxFit.cover,
+                  applyImageRadius: false,
+                ),
+              ),
+            ),
           ],
         ),
       ),

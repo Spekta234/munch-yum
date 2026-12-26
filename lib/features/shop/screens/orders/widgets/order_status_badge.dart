@@ -15,7 +15,7 @@ class MOrderStatusBadge extends StatelessWidget {
       case 'Payment Pending' : return MColors.pendingBackground;
       case 'Payment Successful' : return Colors.green.shade100;
       case 'Payment Failed' : return Colors.red.shade100;
-      default: return MColors.lightGrey;
+      default: return MColors.darkerGrey;
     }
   }
 
@@ -24,7 +24,7 @@ class MOrderStatusBadge extends StatelessWidget {
       case 'Payment Pending' : return MColors.pendingForeground;
       case 'Payment Successful' : return MColors.success;
       case 'Payment Failed' : return MColors.error;
-      default: return MColors.lightGrey;
+      default: return MColors.darkerGrey;
     }
   }
 
@@ -44,7 +44,10 @@ class MOrderStatusBadge extends StatelessWidget {
           .of(context)
           .textTheme
           .labelSmall!
-          .apply(color: textColor),),
+          .apply(color: textColor),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
     );
   }
 }

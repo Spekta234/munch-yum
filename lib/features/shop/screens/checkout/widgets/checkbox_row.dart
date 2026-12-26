@@ -20,19 +20,15 @@ class MCheckboxRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Checkbox(
-          //   value: isSelected,
-          //   onChanged: (value) {},
-          //   visualDensity: VisualDensity.compact,
-          //   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          // ),
           MCustomCheckbox(onTap: onTap, isSelected: isSelected),
           const SizedBox(width: 12),
-          Text(title),
-          Spacer(),
-          if (price.isNotEmpty)
-            Text(price, style: Theme.of(context).textTheme.bodySmall!.apply(color: MColors.darkerGrey),)
+          Expanded(child: Text(title)),
+          if (price.isNotEmpty) ...[
+            const SizedBox(width: 8),
+            FittedBox(child: Text(price, style: Theme.of(context).textTheme.bodySmall!.apply(color: MColors.darkerGrey),))
+          ]
         ],
       ),
     );

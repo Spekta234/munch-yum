@@ -109,7 +109,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Who are you ordering for?', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500)),
+                                  Expanded(child: Text('Who are you ordering for?', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500,),)),
+                                  const SizedBox(width: MSizes.sm),
                                   const RequiredBadge(),
                                 ],
                               ),
@@ -189,7 +190,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Packaging type', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500)),
+                                  Expanded(child: Text('Packaging type', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500))),
+                                  const SizedBox(width: MSizes.sm),
                                   RequiredBadge(),
                                 ],
                               ),
@@ -218,7 +220,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Order mode', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500)),
+                                  Expanded(child: Text('Order mode', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w500))),
+                                  const SizedBox(width: MSizes.sm),
                                   RequiredBadge(),
                                 ],
                               ),
@@ -299,16 +302,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          'Total Amount',
-                                          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                                              fontWeight: FontWeight.w500
+                                        Expanded(
+                                          child: Text(
+                                            'Total Amount',
+                                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                                fontWeight: FontWeight.w500
+                                            ),
                                           ),
                                         ),
-                                        Text(
-                                          '₦${controller.total.toStringAsFixed(2)}',
-                                          style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-                                            fontWeight: FontWeight.bold,
+                                        const SizedBox(width: MSizes.sm),
+                                        FittedBox(
+                                          child: Text(
+                                            '₦${controller.total.toStringAsFixed(2)}',
+                                            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                       ],

@@ -51,7 +51,7 @@ class _AddressState extends State<Address> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(widget.isCheckout? 'Confirm delivery details' : 'Address', style: Theme.of(context).textTheme.titleMedium,)
+                  Expanded(child: Text(widget.isCheckout? 'Confirm delivery details' : 'Address', style: Theme.of(context).textTheme.titleMedium,))
                 ],
               ),
               const SizedBox(height: MSizes.md),

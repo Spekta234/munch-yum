@@ -108,8 +108,15 @@ class CartScreen extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('Total Amount', style: Theme.of(context).textTheme.bodySmall,),
-                                Text('₦${controller.totalCartPrice.value.toStringAsFixed(2)}', style: Theme.of(context).textTheme.headlineSmall,)
+                                Expanded(
+                                  child: Text(
+                                    'Total Amount',
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),),
+                                const SizedBox(height: MSizes.sm),
+                                FittedBox(child: Text('₦${controller.totalCartPrice.value.toStringAsFixed(2)}', style: Theme.of(context).textTheme.headlineSmall,))
                               ],
                             ),
                           ),

@@ -66,55 +66,68 @@ class NavigationMenu extends StatelessWidget {
             // ── Label theme ──
             labelTextStyle: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return TextStyle(color: MColors.primary, fontWeight: FontWeight.w600);
+                return TextStyle(
+                  color: MColors.primary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 11,
+                  overflow: TextOverflow.ellipsis
+                );
               }
-              return TextStyle(color: Colors.grey);
+              return TextStyle(
+                color: Colors.grey,
+                  fontSize: 11,
+                  overflow: TextOverflow.ellipsis
+              );
             }),
           ),
-          child: NavigationBar(
-            height: 80,
-            elevation: 0,
-            selectedIndex: controller.selectedIndex.value,
-            onDestinationSelected: (index) async {
-              if (index == 3) {
-                // check if user has activated loyalty
-                final user = await UserRepository.instance.fetchUserRecord();
-                if (!user.hasActivatedLoyalty) {
-                  Get.to(() => const LoyaltyIntro());
+          child: MediaQuery.withClampedTextScaling(
+            minScaleFactor: 1.0,
+            maxScaleFactor: 1.15,
+            child: NavigationBar(
+              height: 80,
+              elevation: 0,
+              selectedIndex: controller.selectedIndex.value,
+              onDestinationSelected: (index) async {
+                if (index == 3) {
+                  // check if user has activated loyalty
+                  final user = await UserRepository.instance.fetchUserRecord();
+                  if (!user.hasActivatedLoyalty) {
+                    Get.to(() => const LoyaltyIntro());
+                  } else {
+                    controller.selectedIndex.value = index; // ← show loyalty screen
+                  }
                 } else {
-                  controller.selectedIndex.value = index; // ← show loyalty screen
+                  controller.selectedIndex.value = index;
                 }
-              } else {
-                controller.selectedIndex.value = index;
-              }
-            },
-            destinations: [
-              NavigationDestination(
-                icon: Icon(Iconsax.home),
-                selectedIcon: Icon(Iconsax.home_25),
-                label: 'Home',
-              ),
-              NavigationDestination(
-                icon: Icon(Iconsax.percentage_circle),
-                selectedIcon: Icon(Iconsax.percentage_circle5),
-                label: 'Offers',
-              ),
-              NavigationDestination(
-                icon: cartIcon(),
-                selectedIcon: cartIcon(),
-                label: '',
-              ),
-              NavigationDestination(
-                icon: Icon(Iconsax.discount_shape),
-                selectedIcon: Icon(Iconsax.discount_shape5),
-                label: 'Loyalty',
-              ),
-              NavigationDestination(
-                icon: Icon(Iconsax.messages),
-                selectedIcon: Icon(Iconsax.messages5),
-                label: 'Support',
-              ),
-            ],
+              },
+              destinations: [
+                NavigationDestination(
+                  icon: Icon(Iconsax.home),
+                  selectedIcon: Icon(Iconsax.home_25),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Iconsax.percentage_circle),
+                  selectedIcon: Icon(Iconsax.percentage_circle5),
+                  label: 'Offers',
+                ),
+                NavigationDestination(
+                  icon: cartIcon(),
+                  selectedIcon: cartIcon(),
+                  label: '',
+                ),
+                NavigationDestination(
+                  icon: Icon(Iconsax.discount_shape),
+                  selectedIcon: Icon(Iconsax.discount_shape5),
+                  label: 'Loyalty',
+                ),
+                NavigationDestination(
+                  icon: Icon(Iconsax.messages),
+                  selectedIcon: Icon(Iconsax.messages5),
+                  label: 'Support',
+                ),
+              ],
+            ),
           ),
         ),
       ),

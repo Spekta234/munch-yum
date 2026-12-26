@@ -10,13 +10,24 @@ class MAddressDateRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(child: Text(address, style: Theme.of(context).textTheme.labelSmall, overflow: TextOverflow.ellipsis,),),
-        SizedBox(width: 10,),
-        Text(date, style: Theme.of(context).textTheme.labelSmall, overflow: TextOverflow.ellipsis,)
-      ],
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        runSpacing: 2,
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.4),
+            child: Text(
+              address,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+          ),
+          Text(date, style: Theme.of(context).textTheme.labelSmall),
+        ],
+      ),
     );
   }
 }

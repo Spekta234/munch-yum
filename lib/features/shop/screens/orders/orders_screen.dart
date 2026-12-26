@@ -56,7 +56,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                    children: [
                      Expanded(
                        child: Container(
-                         padding: EdgeInsets.symmetric(horizontal: 16),
+                         padding: EdgeInsets.symmetric(horizontal: 8),
                          decoration: BoxDecoration(
                            color: MColors.lightGrey,
                            borderRadius: BorderRadius.circular(30),
@@ -69,8 +69,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                vertical: 16,
                                horizontal: 16,
                              ),
-                             hintText: 'Search Order',
-                             helperStyle: Theme.of(context).textTheme.bodySmall,
+                             hintText: 'Search Orders',
+                             hintStyle: Theme.of(context).textTheme.bodySmall,
                              prefixIcon: Icon(Icons.search, color: Colors.grey),
                              border: InputBorder.none,
                              enabledBorder: InputBorder.none,

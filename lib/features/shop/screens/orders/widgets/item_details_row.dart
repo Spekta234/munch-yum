@@ -13,8 +13,8 @@ class MItemDetailsRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,  style: Theme.of(context).textTheme.labelSmall),
-        Text(price,  style: Theme.of(context).textTheme.labelLarge),
+        Expanded(child: Text(title,  style: Theme.of(context).textTheme.labelSmall)),
+        FittedBox(child: Text(price,  style: Theme.of(context).textTheme.labelLarge)),
       ],
     );
   }

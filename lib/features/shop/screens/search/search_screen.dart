@@ -90,25 +90,30 @@ class SearchScreen extends StatelessWidget {
                     ? const SizedBox()
                     : Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 5.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Recent Search'),
-                      TextButton(
-                        onPressed: () => controller.clearRecentSearches(),
-                        child: Text(
-                          'Clear search history',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelSmall!
-                              .apply(
-                            color: MColors.primary,
-                            decoration: TextDecoration.underline,
-                            decorationColor: MColors.primary,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text('Recent Search', maxLines: 1,),
+                        TextButton(
+                          onPressed: () => controller.clearRecentSearches(),
+                          child: Text(
+                            textAlign: TextAlign.end,
+                            'Clear search history',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall!
+                                .apply(
+                              color: MColors.primary,
+                              decoration: TextDecoration.underline,
+                              decorationColor: MColors.primary,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
